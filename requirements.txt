@@ -1,0 +1,5 @@
+requests>=2.31
+python-dotenv>=1.0
+# Optional: gives you a native desktop window instead of a browser tab.
+# pip install pywebview
+pywebview>=4.4 ; platform_system != ""

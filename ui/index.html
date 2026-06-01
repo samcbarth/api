@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Tool</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">API&nbsp;Tool</div>
+      <nav id="connector-list"><!-- connectors injected here --></nav>
+      <div class="sidebar-foot">
+        <a id="docs-link" href="#" target="_blank" rel="noopener">Docs ↗</a>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section id="config-banner" class="banner hidden"></section>
+
+      <div class="quick-actions" id="quick-actions"><!-- chips injected --></div>
+
+      <form id="request-form" autocomplete="off">
+        <div class="request-line">
+          <select id="method">
+            <option>GET</option><option>POST</option><option>PUT</option>
+            <option>PATCH</option><option>DELETE</option>
+          </select>
+          <input id="path" type="text" spellcheck="false"
+                 placeholder="/crm/v3/objects/contacts" />
+          <button type="submit" id="send-btn">Send</button>
+        </div>
+        <div class="base-url-hint" id="base-url-hint"></div>
+
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="query">Query</button>
+          <button type="button" class="tab" data-tab="headers">Headers</button>
+          <button type="button" class="tab" data-tab="body">Body</button>
+          <button type="button" class="tab" data-tab="auth" id="auth-tab" hidden>Auth</button>
+        </div>
+
+        <div class="tab-panel" data-panel="query">
+          <div class="kv-list" id="query-list"></div>
+          <button type="button" class="add-row" data-target="query-list">+ Add param</button>
+        </div>
+        <div class="tab-panel hidden" data-panel="headers">
+          <div class="kv-list" id="headers-list"></div>
+          <button type="button" class="add-row" data-target="headers-list">+ Add header</button>
+        </div>
+        <div class="tab-panel hidden" data-panel="body">
+          <textarea id="body" spellcheck="false"
+                    placeholder='{ "key": "value" }'></textarea>
+          <div class="body-hint">JSON body. Sent for POST/PUT/PATCH.</div>
+        </div>
+        <div class="tab-panel hidden" data-panel="auth">
+          <label class="auth-label">Auth type
+            <select id="auth-type">
+              <option value="none">None</option>
+              <option value="bearer">Bearer token</option>
+              <option value="header">Custom header</option>
+            </select>
+          </label>
+          <input id="auth-header-name" type="text" placeholder="Authorization" hidden />
+          <input id="auth-token" type="password" placeholder="token / secret" hidden />
+        </div>
+      </form>
+
+      <section id="response">
+        <div id="response-status" class="response-status"></div>
+        <div class="response-tabs">
+          <button type="button" class="rtab active" data-rtab="body">Response</button>
+          <button type="button" class="rtab" data-rtab="headers">Headers</button>
+        </div>
+        <pre id="response-body" class="response-pane"></pre>
+        <pre id="response-headers" class="response-pane hidden"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
